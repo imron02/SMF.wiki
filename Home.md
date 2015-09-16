@@ -1,74 +1,45 @@
-The application builds on x86 and x86-64 architectures for Windows only. The application based on [Qt5](http://www.qt.io/qt-framework). This application is used to display hidden files or folders due to virus attack.
+The application builds on x86 and x86-64 architectures for Windows only. The application based on [Java](http://java.com/en/). This application is used to display hidden files or folders due to virus attack.
 
 ### Download and Compile
 This is a tutorial to build and compile this application from the source code (see https://github.com/imron02/SMF)
 
 ### Prerequisites
-* [Qt Framework](http://www.qt.io/download) (Version >= 5.3)
+* [Java JDK/JRE](http://www.oracle.com/technetwork/java/javase/downloads/index.html) (Version >= 1.8.0_60)
 * [Git](http://git-scm.com)
-* [Cmake](http://www.cmake.org)
+* [Netbeans](https://netbeans.org/downloads/)
 
 ### Get the Source Code
 
     git clone git@github.com:imron02/SMF.git
 
 ### Building Application
-If you using MSVC (example version 12), then open Developer Command Prompt for VS2013 shortcut:
-![MSVC Command Line](https://lh5.googleusercontent.com/-rdYKzWW_D_s/VJ6xG-m_gNI/AAAAAAAACZQ/y-cgpuGXxI4/s640/a.jpg)
+Open Your netbeans and create new project and select `Java Project with Existing Sources`
 
-Then go to the <SMF DIRECTORY\> (example the project locate on D:) with this command:
+![Netbeans new project](https://lh3.googleusercontent.com/-joQuUbHUy-g/Vfj2piikPII/AAAAAAAACjU/kMBQPdoxFFw/s737-Ic42/Untitled.png)
 
-    cd D:\SMF
-    mkdir build
+Then click next and create new project with project name is `ShowMyFiles`
 
-Now compile the source using Cmake:
+![Netbeans new project](https://lh3.googleusercontent.com/-ceodVTHL4LY/Vfj3XQFdoeI/AAAAAAAACjw/hoENK2JTphY/s737-Ic42/Untitled.png)
 
-    cmake ../
+Click next again and on next popup windows, click Add folder button to add existing source (the source code is from previous SMF clone github). Example I clone SMF from github and save it `E:\workspaces\SMF`:
 
-If no error, now build using msvc compiler:
+![Add Existing Source](https://lh3.googleusercontent.com/-y5pAU1f4yic/Vfj4iK21yjI/AAAAAAAACkI/UPvv4M5k1QY/s640-Ic42/Untitled.png)
 
-    If using windows 32 bit
-    msbuild SMF.sln /t:Build /p:Configuration=Release;Platform=Win32
-    
-    if using windows 64 bit
-    msbuild SMF.sln /t:Build /p:Configuration=Release;Platform=x64
+Then click next until finish button. If you get and error on your project, that is because we must add some library to the project, so right click the project and click properties and click tab libraries. Then click button add Jar/Folder and add library `weblaf-complete-1.28.jar` from SMF/lib source:
 
-If no error, so you can get SMF binary in `SMF/build/Release`:
+![Netbeans add library](https://lh3.googleusercontent.com/-nmF9ChPHSLo/Vfj6KkM1CsI/AAAAAAAACkg/rbKiFBWS71g/s640-Ic42/Untitled.png)
+
+And click ok and now run the project and dont forget to build. If no error, so you can get SMF binary/jar file in `ShowMyFiles\dist`:
 ```
-SMF:.
-│   .gitignore
-│   app.rc
-│   CMakeLists.txt
-│   LICENSE
-│   main.cpp
-│   mainwindow.cpp
-│   mainwindow.h
-│   mainwindow.ui
-│   README.md
-│   resource.qrc
-│   SMF.pro
-│   SMF.pro.user
+ShowMyFiles:.
+E:\WORKSPACES\SHOWMYFILES\DIST
+│   README.TXT
+│   ShowMyFiles.jar
 │
-├───build
-│   ├───Release
-│   │   │   icudt52.dll
-│   │   │   icuin52.dll
-│   │   │   icuuc52.dll
-│   │   │   libEGL.dll
-│   │   │   libGLESv2.dll
-│   │   │   msvcp120.dll
-│   │   │   msvcr120.dll
-│   │   │   Qt5Core.dll
-│   │   │   Qt5Gui.dll
-│   │   │   Qt5Widgets.dll
-│   │   │   SMF.exe
-│   │   │
-│   │   └───platforms
-│   │           qwindows.dll
-└───resources
-        app.ico
-        bookmark.png
-        exit.png
+└───lib
+        weblaf-complete-1.28.jar
+
 ```
 
-> **Note:** If you want using Qt Creator, just open it and open SMF.pro and you can build using that.
+Now you can run jar file (^_^).
+> **Note:** If you want build installer package, you must read and install [launch4j](http://launch4j.sourceforge.net/) and [Inno Setup](http://www.jrsoftware.org/isinfo.php).
